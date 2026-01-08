@@ -2,68 +2,15 @@
 
 Model Context Protocol (MCP) server for org-roam memory operations.
 
-## Overview
+## What it does
 
-This MCP server provides standalone tools for reading and creating org-roam nodes, enabling integration with Claude Code and other MCP clients without requiring Emacs runtime.
+This MCP server provides programmatic access to your org-roam notes through three tools:
 
-## Features
+- **`read_memory_node_by_id`** - Fetch a node by its UUID, including content from all referenced nodes in the "Required Reading" section
+- **`create_memory`** - Create new org-roam nodes with validated metadata and proper org-mode structure
+- **`ping`** - Test connectivity
 
-- **Filesystem-based search**: No SQLite database dependency
-- **Required Reading traversal**: Automatic context injection from referenced nodes
-- **Jira integration**: Fetch ticket content via Atlassian MCP server
-- **File link resolution**: Follow file references in Required Reading sections
-
-## Development
-
-### Prerequisites
-
-- Nix with flakes enabled
-- Org-roam directory at `~/Library/Mobile Documents/com~apple~CloudDocs/notes/roam/`
-
-### Quick Start
-
-```bash
-# Enter development environment
-nix develop
-
-# Build the server
-cargo build
-
-# Run the server
-cargo run
-
-# Run tests
-cargo test
-
-# Lint
-cargo clippy -- -D warnings
-```
-
-### Environment Variables
-
-- `ORG_ROAM_DIR`: Path to org-roam notes directory (set automatically by Nix flake)
-- `RUST_BACKTRACE`: Enable backtraces for debugging
-- `RUST_LOG`: Control logging level
-
-## Integration with gptel
-
-Add to `mcp-hub-servers` in your gptel configuration:
-
-```elisp
-(setq mcp-hub-servers
-      `(
-        ;; ... other servers ...
-        ("org-roam" . (:command "/path/to/org-roam-mcp"))
-        ))
-```
-
-## Tools
-
-### `ping`
-Test tool that responds with "pong: {message}".
-
-**Parameters:**
-- `message` (string): Message to echo back
+The server searches org files directly (no SQLite dependency) and handles org-roam ID links, file links, and Jira ticket references through MCP-to-MCP integration.
 
 ## License
 
